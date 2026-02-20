@@ -33,7 +33,11 @@ interface Props {
   onClose: () => void;
 }
 
-export default function ExerciseCardModal({ exerciseId, visible, onClose }: Props) {
+export default function ExerciseCardModal({
+  exerciseId,
+  visible,
+  onClose,
+}: Props) {
   const card = EXERCISE_CARDS[exerciseId];
   const insets = useSafeAreaInsets();
   const [activeTab, setActiveTab] = useState<"steps" | "muscles">("steps");
@@ -45,14 +49,23 @@ export default function ExerciseCardModal({ exerciseId, visible, onClose }: Prop
   };
 
   return (
-    <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
+    <Modal
+      visible={visible}
+      animationType="slide"
+      transparent
+      onRequestClose={onClose}
+    >
       <View style={styles.overlay}>
         <View style={[styles.container, { paddingBottom: insets.bottom + 16 }]}>
           <View style={styles.grabber} />
           <View style={styles.header}>
             <Text style={styles.title}>{card.name}</Text>
             <Pressable onPress={onClose} hitSlop={12}>
-              <Ionicons name="close" size={24} color={Colors.light.textSecondary} />
+              <Ionicons
+                name="close"
+                size={24}
+                color={Colors.light.textSecondary}
+              />
             </Pressable>
           </View>
 
@@ -66,7 +79,12 @@ export default function ExerciseCardModal({ exerciseId, visible, onClose }: Prop
               style={[styles.tab, activeTab === "steps" && styles.tabActive]}
               onPress={() => setActiveTab("steps")}
             >
-              <Text style={[styles.tabText, activeTab === "steps" && styles.tabTextActive]}>
+              <Text
+                style={[
+                  styles.tabText,
+                  activeTab === "steps" && styles.tabTextActive,
+                ]}
+              >
                 Steps & Cues
               </Text>
             </Pressable>
@@ -74,7 +92,12 @@ export default function ExerciseCardModal({ exerciseId, visible, onClose }: Prop
               style={[styles.tab, activeTab === "muscles" && styles.tabActive]}
               onPress={() => setActiveTab("muscles")}
             >
-              <Text style={[styles.tabText, activeTab === "muscles" && styles.tabTextActive]}>
+              <Text
+                style={[
+                  styles.tabText,
+                  activeTab === "muscles" && styles.tabTextActive,
+                ]}
+              >
                 Muscle Focus
               </Text>
             </Pressable>
@@ -97,18 +120,30 @@ export default function ExerciseCardModal({ exerciseId, visible, onClose }: Prop
                   </View>
                 ))}
 
-                <Text style={[styles.sectionTitle, { marginTop: 20 }]}>Form Cues</Text>
+                <Text style={[styles.sectionTitle, { marginTop: 20 }]}>
+                  Form Cues
+                </Text>
                 {card.formCues.map((cue, i) => (
                   <View key={i} style={styles.cueRow}>
-                    <Ionicons name="checkmark-circle" size={18} color={Colors.light.success} />
+                    <Ionicons
+                      name="checkmark-circle"
+                      size={18}
+                      color={Colors.light.success}
+                    />
                     <Text style={styles.cueText}>{cue}</Text>
                   </View>
                 ))}
 
-                <Text style={[styles.sectionTitle, { marginTop: 20 }]}>Common Mistakes</Text>
+                <Text style={[styles.sectionTitle, { marginTop: 20 }]}>
+                  Common Mistakes
+                </Text>
                 {card.commonMistakes.map((mistake, i) => (
                   <View key={i} style={styles.cueRow}>
-                    <Ionicons name="close-circle" size={18} color={Colors.light.error} />
+                    <Ionicons
+                      name="close-circle"
+                      size={18}
+                      color={Colors.light.error}
+                    />
                     <Text style={styles.cueText}>{mistake}</Text>
                   </View>
                 ))}
@@ -129,7 +164,9 @@ export default function ExerciseCardModal({ exerciseId, visible, onClose }: Prop
                   ))}
                 </View>
 
-                <Text style={[styles.sectionTitle, { marginTop: 20 }]}>Secondary Muscles</Text>
+                <Text style={[styles.sectionTitle, { marginTop: 20 }]}>
+                  Secondary Muscles
+                </Text>
                 <View style={styles.muscleGrid}>
                   {card.secondaryMuscles.map((muscle) => (
                     <View key={muscle} style={styles.muscleChipSecondary}>
@@ -138,7 +175,9 @@ export default function ExerciseCardModal({ exerciseId, visible, onClose }: Prop
                         size={20}
                         color={Colors.light.textSecondary}
                       />
-                      <Text style={styles.muscleChipSecondaryText}>{muscle}</Text>
+                      <Text style={styles.muscleChipSecondaryText}>
+                        {muscle}
+                      </Text>
                     </View>
                   ))}
                 </View>
@@ -148,47 +187,63 @@ export default function ExerciseCardModal({ exerciseId, visible, onClose }: Prop
                   <View style={styles.diagramBody}>
                     <View style={styles.diagramSide}>
                       <Text style={styles.diagramLabel}>Front</Text>
-                      {["Chest", "Anterior Deltoids", "Core", "Biceps"].map((m) => {
-                        const isPrimary = card.primaryMuscles.includes(m);
-                        const isSecondary = card.secondaryMuscles.includes(m);
-                        return (
-                          <View
-                            key={m}
-                            style={[
-                              styles.muscleBar,
-                              isPrimary && styles.muscleBarPrimary,
-                              isSecondary && styles.muscleBarSecondary,
-                            ]}
-                          >
-                            <Text
+                      {["Chest", "Anterior Deltoids", "Core", "Biceps"].map(
+                        (m) => {
+                          const isPrimary = card.primaryMuscles.includes(m);
+                          const isSecondary = card.secondaryMuscles.includes(m);
+                          return (
+                            <View
+                              key={m}
                               style={[
-                                styles.muscleBarText,
-                                (isPrimary || isSecondary) && styles.muscleBarTextActive,
+                                styles.muscleBar,
+                                isPrimary && styles.muscleBarPrimary,
+                                isSecondary && styles.muscleBarSecondary,
                               ]}
                             >
-                              {m}
-                            </Text>
-                            {isPrimary && (
-                              <View style={styles.intensityDots}>
-                                <View style={[styles.dot, styles.dotActive]} />
-                                <View style={[styles.dot, styles.dotActive]} />
-                                <View style={[styles.dot, styles.dotActive]} />
-                              </View>
-                            )}
-                            {isSecondary && (
-                              <View style={styles.intensityDots}>
-                                <View style={[styles.dot, styles.dotActive]} />
-                                <View style={[styles.dot, styles.dotMuted]} />
-                                <View style={[styles.dot, styles.dotMuted]} />
-                              </View>
-                            )}
-                          </View>
-                        );
-                      })}
+                              <Text
+                                style={[
+                                  styles.muscleBarText,
+                                  (isPrimary || isSecondary) &&
+                                    styles.muscleBarTextActive,
+                                ]}
+                              >
+                                {m}
+                              </Text>
+                              {isPrimary && (
+                                <View style={styles.intensityDots}>
+                                  <View
+                                    style={[styles.dot, styles.dotActive]}
+                                  />
+                                  <View
+                                    style={[styles.dot, styles.dotActive]}
+                                  />
+                                  <View
+                                    style={[styles.dot, styles.dotActive]}
+                                  />
+                                </View>
+                              )}
+                              {isSecondary && (
+                                <View style={styles.intensityDots}>
+                                  <View
+                                    style={[styles.dot, styles.dotActive]}
+                                  />
+                                  <View style={[styles.dot, styles.dotMuted]} />
+                                  <View style={[styles.dot, styles.dotMuted]} />
+                                </View>
+                              )}
+                            </View>
+                          );
+                        },
+                      )}
                     </View>
                     <View style={styles.diagramSide}>
                       <Text style={styles.diagramLabel}>Back</Text>
-                      {["Latissimus Dorsi", "Posterior Deltoids", "Rhomboids", "Triceps"].map((m) => {
+                      {[
+                        "Latissimus Dorsi",
+                        "Posterior Deltoids",
+                        "Rhomboids",
+                        "Triceps",
+                      ].map((m) => {
                         const isPrimary = card.primaryMuscles.includes(m);
                         const isSecondary = card.secondaryMuscles.includes(m);
                         return (
@@ -203,7 +258,8 @@ export default function ExerciseCardModal({ exerciseId, visible, onClose }: Prop
                             <Text
                               style={[
                                 styles.muscleBarText,
-                                (isPrimary || isSecondary) && styles.muscleBarTextActive,
+                                (isPrimary || isSecondary) &&
+                                  styles.muscleBarTextActive,
                               ]}
                             >
                               {m}
